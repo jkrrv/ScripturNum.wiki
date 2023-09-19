@@ -1,13 +1,39 @@
 ScripturNum\ScripturNum
 ===============
 
-
+The ScripturNum class, which represents a single continuous passage.
 
 
 
 
 * Class name: ScripturNum
 * Namespace: \ScripturNum
+
+
+
+Constants
+----------
+
+
+### BOOK_MASK
+
+    const BOOK_MASK = 4278190080
+
+
+
+
+
+### START_MASK
+
+    const START_MASK = 16773120
+
+
+
+
+
+### END_MASK
+
+    const END_MASK = 4095
 
 
 
@@ -83,6 +109,17 @@ Properties
 * Visibility: **protected**
 
 
+### bibleClass
+
+    protected mixed bibleClass = \ScripturNum\Bible::class
+
+
+
+
+
+* Visibility: **protected**
+
+
 ### stringSettings
 
     protected mixed stringSettings = ['abbrev' => ['space' => '', 'cvsep' => '.', 'range' => '-', 'names' => 1, 'plurl' => false], 'long' => ['space' => ' ', 'cvsep' => ':', 'range' => '-', 'names' => 0, 'plurl' => true]]
@@ -115,11 +152,27 @@ ScripturNum constructor.
 #### Returns
 * **mixed**
 
+### __get
+
+    int ScripturNum\ScripturNum::__get(what)
+
+
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* what **mixed**
+#### Returns
+* **int** - 
+
 ### setStringSettings
 
-    mixed ScripturNum\ScripturNum::setStringSettings(mixed key, array settings)
+    void ScripturNum\ScripturNum::setStringSettings(key, array settings)
 
-
+Update string settings.
 
 
 
@@ -129,8 +182,7 @@ ScripturNum constructor.
 
 #### Arguments
 * key **mixed*** settings **array**
-#### Returns
-* **mixed**
+
 
 ### getInt
 
@@ -145,13 +197,13 @@ Get the ScripturNum integer.
 
 
 #### Returns
-* **int** - 
+* **int** - The ScripturNum integer
 
 ### __toString
 
-    mixed ScripturNum\ScripturNum::__toString()
+    string ScripturNum\ScripturNum::__toString()
 
-
+Generic toString.  Uses the long form.
 
 
 
@@ -160,7 +212,7 @@ Get the ScripturNum integer.
 
 
 #### Returns
-* **mixed**
+* **string** - 
 
 ### getAbbrev
 
@@ -192,11 +244,11 @@ Get a human-readable name of the passage.  By default, these are meant for human
 #### Returns
 * **string** - The name of the passage, as one might pronounce it.
 
-### getStringWithSettings
+### toString
 
-    string ScripturNum\ScripturNum::getStringWithSettings(string settingKey)
+    mixed ScripturNum\ScripturNum::toString(mixed options)
 
-Returns a human-readable string with the settings defined in a given setting set.
+Get a string.  Publically-accessible.
 
 
 
@@ -204,16 +256,32 @@ Returns a human-readable string with the settings defined in a given setting set
 
 
 #### Arguments
-* settingKey **string** - The setting set to use.  Default options are &#039;abbrev&#039; and &#039;long&#039;
+* options **mixed**
+#### Returns
+* **mixed**
+
+### getStringWithSettings
+
+    string ScripturNum\ScripturNum::getStringWithSettings(string|array options)
+
+Returns a human-readable string with the settings defined in a given setting set.
+
+
+
+* Visibility: **protected**
+
+
+#### Arguments
+* options **string|array** - The setting set to use, or an array of options.
 
 #### Returns
 * **string** - The human-intelligible string.
 
 ### isWholeChapters
 
-    mixed ScripturNum\ScripturNum::isWholeChapters()
+    bool ScripturNum\ScripturNum::isWholeChapters()
 
-
+Returns true if the passage is an entire chapter.
 
 
 
@@ -222,13 +290,58 @@ Returns a human-readable string with the settings defined in a given setting set
 
 
 #### Returns
-* **mixed**
+* **bool** - 
+
+### getWholeChapters
+
+    static ScripturNum\ScripturNum::getWholeChapters()
+
+Returns a ScripturNum for the current range, expanded to the whole chapter.
+
+
+
+* Visibility: **public**
+
+
+
+#### Returns
+* **static** - 
+
+### getNextChapter
+
+    static ScripturNum\ScripturNum::getNextChapter()
+
+Returns a ScripturNum for the chapter after the current highest chapter.
+
+
+
+* Visibility: **public**
+
+
+
+#### Returns
+* **static** - 
+
+### getPrevChapter
+
+    static ScripturNum\ScripturNum::getPrevChapter()
+
+Returns a ScripturNum for the chapter prior to the current lowest chapter.
+
+
+
+* Visibility: **public**
+
+
+
+#### Returns
+* **static** - 
 
 ### isWholeBook
 
-    mixed ScripturNum\ScripturNum::isWholeBook()
+    bool ScripturNum\ScripturNum::isWholeBook()
 
-
+Returns true if the passage is a whole book.
 
 
 
@@ -237,13 +350,28 @@ Returns a human-readable string with the settings defined in a given setting set
 
 
 #### Returns
-* **mixed**
+* **bool** - 
+
+### isSingleVerse
+
+    bool ScripturNum\ScripturNum::isSingleVerse()
+
+Returns true if the passage is just a single verse.
+
+
+
+* Visibility: **public**
+
+
+
+#### Returns
+* **bool** - 
 
 ### bookHasSingleChapter
 
-    mixed ScripturNum\ScripturNum::bookHasSingleChapter()
+    bool ScripturNum\ScripturNum::bookHasSingleChapter()
 
-
+Returns true if the book only has one chapter (e.g. Jude)
 
 
 
@@ -252,11 +380,11 @@ Returns a human-readable string with the settings defined in a given setting set
 
 
 #### Returns
-* **mixed**
+* **bool** - 
 
-### _bookName2bookNum
+### bookNameToBookNum
 
-    mixed ScripturNum\ScripturNum::_bookName2bookNum(mixed bookName)
+    int ScripturNum\ScripturNum::bookNameToBookNum(bookName)
 
 
 
@@ -269,11 +397,76 @@ Returns a human-readable string with the settings defined in a given setting set
 #### Arguments
 * bookName **mixed**
 #### Returns
-* **mixed**
+* **int** - 
+
+### getBookNames
+
+    string[][] ScripturNum\ScripturNum::getBookNames()
+
+
+
+
+
+* Visibility: **protected**
+* This method is **static**.
+
+
+
+#### Returns
+* **string[][]** - 
+
+### getCommonTerms
+
+    string[] ScripturNum\ScripturNum::getCommonTerms()
+
+
+
+
+
+* Visibility: **protected**
+* This method is **static**.
+
+
+
+#### Returns
+* **string[]** - 
+
+### getConjunctions
+
+    string[] ScripturNum\ScripturNum::getConjunctions()
+
+
+
+
+
+* Visibility: **protected**
+* This method is **static**.
+
+
+
+#### Returns
+* **string[]** - 
+
+### pluralizeBookName
+
+    string ScripturNum\ScripturNum::pluralizeBookName(string bookNameSingular)
+
+
+
+
+
+* Visibility: **protected**
+* This method is **static**.
+
+
+#### Arguments
+* bookNameSingular **string**
+#### Returns
+* **string** - 
 
 ### newFromParsed
 
-    mixed ScripturNum\ScripturNum::newFromParsed(mixed bookStr, mixed startCh, mixed startV, mixed endCh, mixed endV)
+    \ScripturNum\ScripturNum ScripturNum\ScripturNum::newFromParsed(string bookStr, ?int startCh, ?int startV, ?int endCh, ?int endV)
 
 
 
@@ -284,13 +477,13 @@ Returns a human-readable string with the settings defined in a given setting set
 
 
 #### Arguments
-* bookStr **mixed*** startCh **mixed*** startV **mixed*** endCh **mixed*** endV **mixed**
+* bookStr **string*** startCh **?int*** startV **?int*** endCh **?int*** endV **?int**
 #### Returns
-* **mixed**
+* **\ScripturNum\ScripturNum** - 
 
 ### newFromInts
 
-    \ScripturNum\ScripturNum ScripturNum\ScripturNum::newFromInts(int book, int startCh, int startV, int|null endCh, int|null endV)
+    \ScripturNum\ScripturNum ScripturNum\ScripturNum::newFromInts(int book, int startCh, int|null startV, int|null endCh, int|null endV)
 
 
 
@@ -303,18 +496,20 @@ Returns a human-readable string with the settings defined in a given setting set
 #### Arguments
 * book **int** - The book of the Bible the range is within. 1-rel.
 * startCh **int** - The chapter of the start of the range. 1-rel.
-* startV **int** - The verse of the start of the range.  1-rel. Defaults to 1.
-* endCh **int|null** - The end chapter of the range.  If null or not provided, assumed to be the same as the start chapter.
-* endV **int|null** - The end verse of the range.  If null or not provided, assumed to be the end of the chapter.
+* startV **int|null** - The verse of the start of the range.  1-rel. Defaults to 1.
+* endCh **int|null** - The end chapter of the range.  If null or not provided, assumed to be the same as the
+start chapter.
+* endV **int|null** - The end verse of the range.  If null or not provided, assumed to be the end of the
+chapter.
 
 #### Returns
 * **\ScripturNum\ScripturNum** - The ScripturNum object that represents this range of scripture.
 
-### string2int
+### stringToInt
 
-    int ScripturNum\ScripturNum::string2int(string string)
+    int ScripturNum\ScripturNum::stringToInt(string string)
 
-
+Takes a string that represents a single passage and returns it as an int.
 
 
 
@@ -328,11 +523,34 @@ Returns a human-readable string with the settings defined in a given setting set
 #### Returns
 * **int** - The int.
 
-### _refNums2int
+### stringToInts
 
-    mixed ScripturNum\ScripturNum::_refNums2int(mixed book, mixed startCh, mixed startV, mixed endCh, mixed endV)
+    int[] ScripturNum\ScripturNum::stringToInts(string string, bool|array exceptions)
+
+Takes a reference string and returns a plurality of ints for corresponding passages.  This should only be passed
+values that are known to be references, not just any text. Use self::extractFromString for that.
 
 
+
+* Visibility: **public**
+* This method is **static**.
+
+
+#### Arguments
+* string **string** - A human-readable scripture reference that should be converted to one or more ints.
+Allows for commas and semicolons.
+* exceptions **bool|array** - Pass an array to this parameter, and it will be populated with any exceptions that
+occur.  By passing an array, this will not throw the exception, and by not throwing the exception, execution
+continues and you may be apprised of multiple errors that may exist.
+
+#### Returns
+* **int[]** - The ints.
+
+### validateRefNums
+
+    void ScripturNum\ScripturNum::validateRefNums(int book, ?int startCh, ?int startV, ?int endCh, ?int endV)
+
+Validate that reference numbers can be matched to verses that exist.
 
 
 
@@ -341,15 +559,33 @@ Returns a human-readable string with the settings defined in a given setting set
 
 
 #### Arguments
-* book **mixed*** startCh **mixed*** startV **mixed*** endCh **mixed*** endV **mixed**
+* book **int*** startCh **?int*** startV **?int*** endCh **?int*** endV **?int**
+
+
+### refNumsToInt
+
+    int ScripturNum\ScripturNum::refNumsToInt(int book, ?int startCh, ?int startV, ?int endCh, ?int endV)
+
+Take reference indexes and convert them to the ScripturNum int.  Assumes numbers are already validated by either
+safely existing or being validated against self::validateRefNums()
+
+
+
+* Visibility: **protected**
+* This method is **static**.
+
+
+#### Arguments
+* book **int*** startCh **?int*** startV **?int*** endCh **?int*** endV **?int**
 #### Returns
-* **mixed**
+* **int** - 
 
-### _refNumString2refNums
+### refNumStringToRefNums
 
-    mixed ScripturNum\ScripturNum::_refNumString2refNums(string string, chapterStart, verseStart, chapterEnd, verseEnd)
+    mixed ScripturNum\ScripturNum::refNumStringToRefNums(string string, chapterStart, verseStart, chapterEnd, verseEnd, bool useHints)
 
-This function reads through a ref string one character at a time to parse it into a known reference.
+This function reads through a single ref string (e.g. 3:5-6:9) one character at a time to parse it into a known
+reference.
 
 
 
@@ -359,13 +595,15 @@ This function reads through a ref string one character at a time to parse it int
 
 #### Arguments
 * string **string** - The string to parse.
-* chapterStart **mixed*** verseStart **mixed*** chapterEnd **mixed*** verseEnd **mixed**
+* chapterStart **mixed*** verseStart **mixed*** chapterEnd **mixed*** verseEnd **mixed*** useHints **bool** - If true, will consider the values provided to the chapter and verse parameters in
+parsing the string.  Default false.
+
 #### Returns
 * **mixed**
 
-### _int2refNums
+### intToRefNums
 
-    mixed ScripturNum\ScripturNum::_int2refNums(int int, int book, int chapterStart, int verseStart, int chapterEnd, int verseEnd)
+    mixed ScripturNum\ScripturNum::intToRefNums(int int, int book, int chapterStart, int verseStart, int chapterEnd, int verseEnd)
 
 Converts a ScripturNum int into reference numbers.
 
@@ -386,9 +624,9 @@ Converts a ScripturNum int into reference numbers.
 #### Returns
 * **mixed**
 
-### int2concats
+### intToConcats
 
-    mixed ScripturNum\ScripturNum::int2concats(int int, string|int concatStart, string|int concatEnd)
+    mixed ScripturNum\ScripturNum::intToConcats(int int, string|int concatStart, string|int concatEnd)
 
 Convert a ScrupturNum int into a concatenated number.  (Concatenated numbers are often used for text libraries.)
 
@@ -400,15 +638,17 @@ Convert a ScrupturNum int into a concatenated number.  (Concatenated numbers are
 
 #### Arguments
 * int **int** - The int representing the full passage
-* concatStart **string|int** - The concatenated &quot;number&quot; possibly larger than an int representing the start of the passage.
-* concatEnd **string|int** - The concatenated &quot;number&quot; possibly larger than an int representing the end of the passage.
+* concatStart **string|int** - The concatenated &quot;number&quot; possibly larger than an int representing the start of
+the passage.
+* concatEnd **string|int** - The concatenated &quot;number&quot; possibly larger than an int representing the end of the
+passage.
 
 #### Returns
 * **mixed**
 
-### _bkIndex2singleRef
+### bkIndexToSingleRef
 
-    mixed ScripturNum\ScripturNum::_bkIndex2singleRef(int book, int index, int chapter, int verse)
+    mixed ScripturNum\ScripturNum::bkIndexToSingleRef(int book, int index, int chapter, int verse)
 
 Parse a book index number into a chapter and verse.
 
@@ -426,3 +666,217 @@ Parse a book index number into a chapter and verse.
 
 #### Returns
 * **mixed**
+
+### extractFromString
+
+    \ScripturNum\ScripturNumArray ScripturNum\ScripturNum::extractFromString(string string, bool excludeAllBookOnlyRefs, null exceptions)
+
+Given a string with any kind of text content, this method will search for any human-readable scripture references
+and try to parse them into discrete passages.  Returns a ScripturNumArray.
+
+
+
+* Visibility: **public**
+* This method is **static**.
+
+
+#### Arguments
+* string **string*** excludeAllBookOnlyRefs **bool*** exceptions **null**
+#### Returns
+* **\ScripturNum\ScripturNumArray** - 
+
+### isWithinInt
+
+    bool ScripturNum\ScripturNum::isWithinInt(int largerPassage)
+
+Test whether a given passage is within a given larger passage.  Will also return true if they are the same.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* largerPassage **int**
+#### Returns
+* **bool** - 
+
+### isWithin
+
+    bool ScripturNum\ScripturNum::isWithin(\ScripturNum\ScripturNum largerPassage)
+
+Test whether a given passage is within a given larger passage.  Will also return true if they are the same.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* largerPassage **[ScripturNum\ScripturNum](ScripturNum-ScripturNum)**
+#### Returns
+* **bool** - 
+
+### overlapsWithInt
+
+    bool ScripturNum\ScripturNum::overlapsWithInt(int otherPassage)
+
+Test whether a given passage has any commonality with another passage.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* otherPassage **int**
+#### Returns
+* **bool** - 
+
+### overlapsWith
+
+    bool ScripturNum\ScripturNum::overlapsWith(\ScripturNum\ScripturNum otherPassage)
+
+Test whether a given passage has any commonality with another passage.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* otherPassage **[ScripturNum\ScripturNum](ScripturNum-ScripturNum)**
+#### Returns
+* **bool** - 
+
+### overlapsOrAdjacentInt
+
+    bool ScripturNum\ScripturNum::overlapsOrAdjacentInt(int otherPassage)
+
+Test whether a given passage has any commonality with another passage, or is adjacent to it.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* otherPassage **int**
+#### Returns
+* **bool** - 
+
+### overlapsOrAdjacent
+
+    bool ScripturNum\ScripturNum::overlapsOrAdjacent(\ScripturNum\ScripturNum otherPassage)
+
+Test whether a given passage has any commonality with another passage, or is adjacent to it.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* otherPassage **[ScripturNum\ScripturNum](ScripturNum-ScripturNum)**
+#### Returns
+* **bool** - 
+
+### combineWithInt
+
+    int ScripturNum\ScripturNum::combineWithInt(int otherPassage)
+
+Combines two adjacent or overlapping passages into one int.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* otherPassage **int**
+#### Returns
+* **int** - 
+
+### combineWith
+
+    \ScripturNum\ScripturNum ScripturNum\ScripturNum::combineWith(\ScripturNum\ScripturNum otherPassage)
+
+Combines two adjacent or overlapping passages into one ScripturNum.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* otherPassage **[ScripturNum\ScripturNum](ScripturNum-ScripturNum)**
+#### Returns
+* **\ScripturNum\ScripturNum** - 
+
+### containsInt
+
+    bool ScripturNum\ScripturNum::containsInt(int smallerPassage)
+
+Test whether a given passage contains a given smaller passage.  Will also return true if they are the same.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* smallerPassage **int**
+#### Returns
+* **bool** - 
+
+### contains
+
+    bool ScripturNum\ScripturNum::contains(\ScripturNum\ScripturNum smallerPassage)
+
+Test whether a given passage contains a given smaller passage.  Will also return true if they are the same.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* smallerPassage **[ScripturNum\ScripturNum](ScripturNum-ScripturNum)**
+#### Returns
+* **bool** - 
+
+### toSqlExclusive
+
+    string ScripturNum\ScripturNum::toSqlExclusive(string columnRef)
+
+Generate a query statement that can be used to search an int column in generic SQL for a passage that is
+entirely contained within the given ScripturNum.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* columnRef **string** - The name of the column or value to use in the query.
+
+#### Returns
+* **string** - 
+
+### toSqlInclusive
+
+    string ScripturNum\ScripturNum::toSqlInclusive(string columnRef)
+
+Generate a query statement that can be used to search an int column in generic SQL for a passage that overlaps
+with the given ScripturNum.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* columnRef **string** - The name of the column or value to use in the query.
+
+#### Returns
+* **string** - 

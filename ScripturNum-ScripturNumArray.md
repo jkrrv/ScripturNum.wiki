@@ -165,7 +165,8 @@ Whether a offset exists
 
 
 #### Arguments
-* offset **mixed** - An offset to check for.
+* offset **mixed** - 
+An offset to check for.
 
 #### Returns
 * **bool** - true on success or false on failure.
@@ -184,7 +185,8 @@ Offset to retrieve
 
 
 #### Arguments
-* offset **mixed** - The offset to retrieve.
+* offset **mixed** - 
+The offset to retrieve.
 
 #### Returns
 * **\ScripturNum\ScripturNum** - Value Can return all value types.
@@ -201,8 +203,10 @@ Offset to set
 
 
 #### Arguments
-* offset **mixed** - The offset to assign the value to.
-* value **[ScripturNum\ScripturNum](ScripturNum-ScripturNum)** - The value to set.
+* offset **mixed** - 
+The offset to assign the value to.
+* value **[ScripturNum\ScripturNum](ScripturNum-ScripturNum)** - 
+The value to set.
 
 
 
@@ -218,7 +222,8 @@ Offset to unset
 
 
 #### Arguments
-* offset **mixed** - The offset to unset.
+* offset **mixed** - 
+The offset to unset.
 
 
 

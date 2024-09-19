@@ -201,7 +201,7 @@ For translation, override this method.
 
 ### in_arrayi
 
-    bool ScripturNum\Bible::in_arrayi(needle, haystack)
+    bool ScripturNum\Bible::in_arrayi(mixed needle, mixed haystack)
 
 Returns true if the given needle is in the haystack, case-insensitive.
 
@@ -218,7 +218,7 @@ Returns true if the given needle is in the haystack, case-insensitive.
 
 ### bookHasSingleChapter
 
-    bool ScripturNum\Bible::bookHasSingleChapter(bookIndex)
+    bool ScripturNum\Bible::bookHasSingleChapter(mixed bookIndex)
 
 Returns true if the book at a particular position has only a single chapter.
 

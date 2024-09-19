@@ -154,7 +154,7 @@ ScripturNum constructor.
 
 ### __get
 
-    int ScripturNum\ScripturNum::__get(what)
+    int ScripturNum\ScripturNum::__get(mixed what)
 
 
 
@@ -170,7 +170,7 @@ ScripturNum constructor.
 
 ### setStringSettings
 
-    void ScripturNum\ScripturNum::setStringSettings(key, array settings)
+    void ScripturNum\ScripturNum::setStringSettings(mixed key, array settings)
 
 Update string settings.
 
@@ -384,7 +384,7 @@ Returns true if the book only has one chapter (e.g. Jude)
 
 ### bookNameToBookNum
 
-    int ScripturNum\ScripturNum::bookNameToBookNum(bookName)
+    int ScripturNum\ScripturNum::bookNameToBookNum(mixed bookName)
 
 
 
@@ -582,7 +582,7 @@ safely existing or being validated against self::validateRefNums()
 
 ### refNumStringToRefNums
 
-    mixed ScripturNum\ScripturNum::refNumStringToRefNums(string string, chapterStart, verseStart, chapterEnd, verseEnd, bool useHints)
+    mixed ScripturNum\ScripturNum::refNumStringToRefNums(string string, mixed chapterStart, mixed verseStart, mixed chapterEnd, mixed verseEnd, bool useHints)
 
 This function reads through a single ref string (e.g. 3:5-6:9) one character at a time to parse it into a known
 reference.

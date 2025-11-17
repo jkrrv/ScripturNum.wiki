@@ -79,9 +79,9 @@ Methods
 
 ### __construct
 
-    mixed ScripturNum\ScripturNumArray::__construct(mixed initialValues)
+    mixed ScripturNum\ScripturNumArray::__construct(array initialValues)
 
-
+Constructor
 
 
 
@@ -89,7 +89,9 @@ Methods
 
 
 #### Arguments
-* initialValues **mixed**
+* initialValues **array** - An array of initial values to add to the container. These can be ScripturNum objects
+or strings/integers that can be parsed into ScripturNum objects.
+
 #### Returns
 * **mixed**
 
@@ -157,7 +159,7 @@ Sorts the container.
 
     bool ScripturNum\ScripturNumArray::offsetExists(mixed offset)
 
-Whether a offset exists
+Whether an offset exists
 
 
 
@@ -171,7 +173,7 @@ An offset to check for.
 #### Returns
 * **bool** - true on success or false on failure.
 
-The return value will be casted to boolean if non-boolean was returned.
+The return value will be cast to boolean if non-boolean was returned.
 
 ### offsetGet
 
@@ -284,7 +286,7 @@ Checks if current position is valid
 
 
 #### Returns
-* **bool** - The return value will be casted to boolean and then evaluated.
+* **bool** - The return value will be cast to boolean and then evaluated.
 Returns true on success or false on failure.
 
 ### rewind
@@ -316,6 +318,38 @@ Count elements of an object
 #### Returns
 * **int&lt;0, max&gt;** - The custom count as an integer.
 
+### remove
+
+    \ScripturNum\ScripturNumArray ScripturNum\ScripturNumArray::remove(\ScripturNum\ScripturNum other)
+
+Subtract a passage from this array of passages.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* other **[ScripturNum\ScripturNum](ScripturNum-ScripturNum)**
+#### Returns
+* **\ScripturNum\ScripturNumArray** - 
+
+### removeAll
+
+    \ScripturNum\ScripturNumArray ScripturNum\ScripturNumArray::removeAll(\ScripturNum\ScripturNumArray others)
+
+Subtract all passages in another ScripturNumArray from this array of passages.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* others **[ScripturNum\ScripturNumArray](ScripturNum-ScripturNumArray)**
+#### Returns
+* **\ScripturNum\ScripturNumArray** - 
+
 ### __toString
 
     string ScripturNum\ScripturNumArray::__toString()
@@ -333,9 +367,9 @@ Count elements of an object
 
 ### getString
 
-    string ScripturNum\ScripturNumArray::getString(array options)
+    string ScripturNum\ScripturNumArray::getString(string|array options)
 
-
+Alias for toString(), but returns an empty string on error.
 
 
 
@@ -343,6 +377,23 @@ Count elements of an object
 
 
 #### Arguments
-* options **array**
+* options **string|array**
+#### Returns
+* **string** - 
+
+### toString
+
+    string ScripturNum\ScripturNumArray::toString(string|array options)
+
+Return a human-readable string representation of the contained passages.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* options **string|array** - The setting set to use, or an array of options.
+
 #### Returns
 * **string** - 

@@ -168,6 +168,36 @@ ScripturNum constructor.
 #### Returns
 * **int** - 
 
+### startInt
+
+    mixed ScripturNum\ScripturNum::startInt()
+
+
+
+
+
+* Visibility: **protected**
+
+
+
+#### Returns
+* **mixed**
+
+### endInt
+
+    mixed ScripturNum\ScripturNum::endInt()
+
+
+
+
+
+* Visibility: **protected**
+
+
+
+#### Returns
+* **mixed**
+
 ### setStringSettings
 
     void ScripturNum\ScripturNum::setStringSettings(mixed key, array settings)
@@ -248,7 +278,7 @@ Get a human-readable name of the passage.  By default, these are meant for human
 
     mixed ScripturNum\ScripturNum::toString(mixed options)
 
-Get a string.  Publically-accessible.
+Get a string.  Publicly-accessible.
 
 
 
@@ -264,7 +294,7 @@ Get a string.  Publically-accessible.
 
     string ScripturNum\ScripturNum::getStringWithSettings(string|array options)
 
-Returns a human-readable string with the settings defined in a given setting set.
+Returns a human-readable string with the settings defined in a given set of settings.
 
 
 
@@ -276,6 +306,22 @@ Returns a human-readable string with the settings defined in a given setting set
 
 #### Returns
 * **string** - The human-intelligible string.
+
+### remove
+
+    \ScripturNum\ScripturNumArray ScripturNum\ScripturNum::remove(mixed passageToRemove)
+
+Remove a passage from this passage, returning an array of ScripturNum objects that represent the difference.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* passageToRemove **mixed**
+#### Returns
+* **\ScripturNum\ScripturNumArray** - 
 
 ### isWholeChapters
 
@@ -681,7 +727,8 @@ and try to parse them into discrete passages.  Returns a ScripturNumArray.
 
 
 #### Arguments
-* string **string*** excludeAllBookOnlyRefs **bool*** exceptions **null**
+* string **string*** excludeAllBookOnlyRefs **bool*** exceptions **null** - To have exceptions collected rather than thrown, pass an array to this parameter.
+
 #### Returns
 * **\ScripturNum\ScripturNumArray** - 
 
@@ -880,3 +927,19 @@ with the given ScripturNum.
 
 #### Returns
 * **string** - 
+
+### getWholeBible
+
+    \ScripturNum\ScripturNumArray ScripturNum\ScripturNum::getWholeBible()
+
+Get a ScripturNumArray representing the whole Bible.
+
+
+
+* Visibility: **public**
+* This method is **static**.
+
+
+
+#### Returns
+* **\ScripturNum\ScripturNumArray** - 

@@ -385,9 +385,9 @@ Alias for toString(), but returns an empty string on error.
 
     string ScripturNum\ScripturNumArray::toString(string|array options)
 
-Return a human-readable string representation of the contained passages.
+Return a human-readable string representation of the contained passages.  Throws an exception on error.
 
-
+To get an empty string on error instead, use getString() instead of this method.
 
 * Visibility: **public**
 

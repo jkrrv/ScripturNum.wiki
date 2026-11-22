@@ -732,6 +732,26 @@ Parses a single span: one book's name, followed by any number of references with
 #### Returns
 * **int[]** - 
 
+### singleChapterBookNumbersAreVerses
+
+    void ScripturNum\ScripturNum::singleChapterBookNumbersAreVerses(int book, ?int startCh, ?int startV, ?int endCh, ?int endV)
+
+In a book of only one chapter (Obadiah, Philemon, 2 John, 3 John, and Jude), a number that is written alone is a
+verse, and not the chapter.  So "Jude 1" is verse 1, as "Jude 5" is verse 5, and as "Jude 1:1" is.  This makes
+what getAbbrev() writes for the first verse (such as "Ob1") readable.  A book's whole is written as its name.
+
+This is for numbers that were read from a string.  (Numbers larger than 1 are made into verses by
+validateRefNums(), which is also used for numbers that weren't.)
+
+* Visibility: **protected**
+* This method is **static**.
+
+
+#### Arguments
+* book **int** - The book number, starting from 1.
+* startCh **?int*** startV **?int*** endCh **?int*** endV **?int**
+
+
 ### validateRefNums
 
     void ScripturNum\ScripturNum::validateRefNums(int book, ?int startCh, ?int startV, ?int endCh, ?int endV)
@@ -909,6 +929,10 @@ Items can be separated by semicolons, commas, line breaks, and the language's co
 followed by chapters or verses continues the same book ("John 3:16; 4:2" is John 3:16 and John 4:2), and one
 followed by a book name starts a new passage.  Empty items are ignored.
 
+A chapter and a verse can be separated by either ":" or "." ("John 3:16" and "John 3.16" are the same), so that
+the short form that getAbbrev() writes ("Jn3.16") can be read.  In a book of one chapter, a number that is alone is
+a verse ("Jude 5", and "Ob1" for Obadiah 1:1).
+
 Book names, common terms and conjunctions are those of the class that this is called on, so a class with another
 language's Bible reads that language.
 
@@ -967,7 +991,9 @@ scanning.  The length in bytes is preserved, so that offsets in the result are a
 
     array[] ScripturNum\ScripturNum::scan(string masked, string bareBookNames)
 
-Finds the spans of a string that look like references.
+Finds the spans of a string that look like references.  Either a ":" or a "." can be between a chapter and a
+verse, so that what getAbbrev() writes ("Jn3.16") is found.  (A "." counts only if a digit follows it right away,
+so that the period that ends a sentence about "Psalm 23." is not a separator.)
 
 
 

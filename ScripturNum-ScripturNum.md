@@ -713,6 +713,24 @@ Spanish "Reyes", or next to a digit.  Anything that isn't a letter or digit is a
 * **string[][]** - Each is [the regular expression, what it is replaced with by normalize(), what it is
 replaced with (before being padded to its original length) by maskPunctuation()].
 
+### endOfBookName
+
+    int ScripturNum\ScripturNum::endOfBookName(string string, bool orSpace)
+
+Finds where the name of the book ends in a string that has a book name and then numbers: just after the right-most
+letter (or, if $orSpace, space).  A letter is any letter, including those with accents, as "Josué" ends with one.
+
+
+
+* Visibility: **protected**
+* This method is **static**.
+
+
+#### Arguments
+* string **string*** orSpace **bool**
+#### Returns
+* **int** - An offset in bytes.
+
 ### parseSpan
 
     int[] ScripturNum\ScripturNum::parseSpan(string string, bool|array exceptions)
